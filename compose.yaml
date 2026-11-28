@@ -1,0 +1,41 @@
+services:
+  mlflow:
+    build: .
+    command: mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////data/mlflow.db --artifacts-destination /data/artifacts
+    volumes:
+      - tracking:/data
+    ports:
+      - "127.0.0.1:5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  train:
+    build: .
+    command: python train.py
+    environment:
+      MLFLOW_TRACKING_URI: "http://mlflow:5000"
+    volumes:
+      - application:/data
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  app:
+    build: .
+    command: python app.py
+    environment:
+      MLFLOW_TRACKING_URI: "http://mlflow:5000"
+    volumes:
+      - application:/data
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+volumes:
+  tracking:
+  application:

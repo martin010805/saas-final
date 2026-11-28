@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+desktop.ini
+.DS_Store
+.venv/
+venv/
+mlruns/
+mlartifacts/
+*.pyc
