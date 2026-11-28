@@ -1,1 +1,274 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Cynelle Insight</title><style>body{margin:0;background:#f2f1ff;color:#242440;font:18px system-ui}main{max-width:900px;margin:auto;padding:55px 24px}h1{font-size:clamp(36px,7vw,70px);line-height:1.05}section{background:white;padding:25px;border-radius:18px;margin:20px 0}a{color:#5556a6}button{background:#6263b6;color:white;padding:14px;border:0;border-radius:9px}</style><main><b>CYNELLE INSIGHT</b><h1>Make your next Short a smarter edit.</h1><p>Built for small US video editing studios. Compare editing choices before publishing, using a specialized predictive model rather than generic AI advice.</p><section><h2>From editing choices to an estimate</h2><p>Enter duration, cuts, captions, hook type and historical channel performance. Get an estimated stayed-to-watch percentage and save it to your history.</p><p>Experimental model trained on synthetic data. Real-world accuracy has not yet been established.</p><a href="demo.png">Product screenshot (add after running the app)</a></section><section><h2>Starter · $19/month</h2><p>100 predictions and history.</p><h2>Studio · $39/month</h2><p>500 predictions and history.</p><a href="http://localhost:8000/register" id=cta>Try local demo</a><p>Prototype: billing is not active.</p></section></main></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cynelle Insight | Predict before you publish</title>
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f7f7fc;
+            color: #202238;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 24px 7%;
+            background: #202238;
+            color: white;
+        }
+        nav a {
+            color: #ccccff;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 7%;
+            background: linear-gradient(135deg, #202238, #414476);
+            color: white;
+        }
+        .tag {
+            color: #ccccff;
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+        h1 {
+            font-size: clamp(40px, 6vw, 76px);
+            line-height: 1.05;
+            max-width: 900px;
+            margin: 24px auto;
+        }
+        h2 {
+            font-size: 34px;
+            margin-top: 0;
+        }
+        p {
+            line-height: 1.7;
+        }
+        .hero p {
+            max-width: 650px;
+            margin: 25px auto 35px;
+            color: #e1e1f5;
+            font-size: 18px;
+        }
+        .button {
+            display: inline-block;
+            padding: 15px 27px;
+            border-radius: 9px;
+            background: #6263b6;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .hero .button {
+            background: #ccccff;
+            color: #202238;
+        }
+        section {
+            max-width: 1150px;
+            margin: auto;
+            padding: 75px 25px;
+        }
+        .center { text-align: center; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+            margin-top: 35px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e1e1f0;
+            border-radius: 18px;
+        }
+        .number {
+            color: #6263b6;
+            font-size: 38px;
+            font-weight: bold;
+        }
+        .demo {
+            width: 100%;
+            border-radius: 16px;
+            border: 1px solid #dddded;
+            box-shadow: 0 15px 40px #20223815;
+        }
+        .price {
+            font-size: 45px;
+            font-weight: bold;
+            color: #6263b6;
+        }
+        .price small {
+            font-size: 16px;
+            font-weight: normal;
+        }
+        .featured {
+            border: 2px solid #8889d6;
+            background: #efefff;
+        }
+        .notice {
+            font-size: 14px;
+            color: #66667c;
+            margin-top: 25px;
+        }
+        footer {
+            background: #202238;
+            color: #ccccff;
+            text-align: center;
+            padding: 35px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <strong>CYNELLE INSIGHT</strong>
+    <div>
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#pricing">Pricing</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <span class="tag">BUILT FOR VIDEO EDITING STUDIOS</span>
+    <h1>Predict before you publish.</h1>
+    <p>
+        Make smarter YouTube Shorts editing decisions with a
+        specialized machine learning model designed for small
+        US video editing studios.
+    </p>
+    <a class="button" href="#demo">Explore the product</a>
+</header>
+
+<section id="features">
+    <div class="center">
+        <h2>Stop relying on guesswork.</h2>
+        <p>
+            Compare editing decisions before publishing.
+            Turn creative choices into measurable estimates.
+        </p>
+    </div>
+
+    <div class="grid">
+        <article class="card">
+            <span class="number">01</span>
+            <h3>Enter your editing choices</h3>
+            <p>Provide video duration, cuts per minute,
+            subtitles, hook type and historical performance.</p>
+        </article>
+
+        <article class="card">
+            <span class="number">02</span>
+            <h3>Get a prediction</h3>
+            <p>Receive an estimated stayed-to-watch percentage
+            using a specialized Random Forest model.</p>
+        </article>
+
+        <article class="card">
+            <span class="number">03</span>
+            <h3>Compare and improve</h3>
+            <p>Review your prediction history, analyze CSV files
+            and compare estimates with observed results.</p>
+        </article>
+    </div>
+</section>
+
+<section id="demo">
+    <div class="center">
+        <span class="number">PRODUCT DEMO</span>
+        <h2>Your editing decisions, in one dashboard.</h2>
+        <p>Explore the working Cynelle Insight prototype.</p>
+    </div>
+
+    <img class="demo" src="demo.png"
+         alt="Cynelle Insight prediction dashboard">
+
+    <div class="grid">
+        <article class="card">
+            <span class="number">5.32</span>
+            <h3>Model MAE</h3>
+            <p>Percentage points on synthetic holdout data.</p>
+        </article>
+
+        <article class="card">
+            <span class="number">61%</span>
+            <h3>Lower prediction error</h3>
+            <p>Compared with the historical-performance
+            baseline on synthetic holdout data.</p>
+        </article>
+
+        <article class="card">
+            <span class="number">13/13</span>
+            <h3>Automated tests</h3>
+            <p>Passing tests in the local Docker environment.</p>
+        </article>
+    </div>
+
+    <p class="notice">
+        Experimental prototype trained on synthetic data.
+        Real-world predictive accuracy has not been established.
+        Results are estimates, not guarantees of video performance.
+    </p>
+</section>
+
+<section id="pricing">
+    <div class="center">
+        <h2>A plan for every editing workflow.</h2>
+        <p>Simple proposed pricing for small creative teams.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card">
+            <h3>Starter</h3>
+            <div class="price">$19<small>/month</small></div>
+            <p>For independent editors and small studios.</p>
+            <p>100 monthly predictions</p>
+            <p>Prediction history</p>
+            <p>CSV analysis</p>
+            <a class="button" href="#demo">Explore Starter</a>
+        </article>
+
+        <article class="card featured">
+            <h3>Studio</h3>
+            <div class="price">$39<small>/month</small></div>
+            <p>For studios managing larger editing workloads.</p>
+            <p>500 monthly predictions</p>
+            <p>Prediction history</p>
+            <p>CSV analysis</p>
+            <a class="button" href="#demo">Explore Studio</a>
+        </article>
+    </div>
+
+    <p class="notice center">
+        Proposed subscription pricing. Payment processing
+        is not active in this prototype.
+    </p>
+</section>
+
+<section class="center">
+    <h2>Smarter editing starts here.</h2>
+    <p>Explore the source code and run the working prototype locally.</p>
+    <a class="button"
+       href="https://github.com/martin010805/saas-final">
+       View project on GitHub
+    </a>
+</section>
+
+<footer>
+    <strong>CYNELLE INSIGHT</strong>
+    <p>Predict before you publish.</p>
+    <small>2026 Cynelle Studios</small>
+</footer>
+
+</body>
+</html>
